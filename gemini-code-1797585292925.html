@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CON-LAB | 초보 콘텐츠 기획자 교육 플랫폼</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.2);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: radial-gradient(circle at top, #1e1b4b 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 64px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.04em; color: #a5b4fc; }
+    .status-box { display: flex; align-items: center; gap: 12px; flex: 1; max-width: 460px; }
+    .level-pill {
+      background: rgba(99, 102, 241, 0.2);
+      border: 1px solid rgba(129, 140, 248, 0.5);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+    .xp-wrap { flex: 1; }
+    .xp-label { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+    .bar { height: 8px; background: #0b1220; border-radius: 999px; overflow: hidden; }
+    .bar > div { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.3s ease; }
+
+    main { max-width: 1040px; margin: 0 auto; padding: 28px 20px; }
+    .hero {
+      background: linear-gradient(135deg, rgba(99,102,241,0.18), rgba(16,185,129,0.12));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .creator-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin-bottom: 10px; }
+    .hero p { color: var(--muted); max-width: 640px; margin: 0 auto 20px; }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-ghost { background: rgba(148,163,184,0.16); color: var(--text); border: 1px solid var(--border); }
+    .btn-done { background: var(--accent-2); color: #052e16; }
+
+    section { margin-bottom: 36px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+    .sec-head h2 { font-size: 1.3rem; }
+    .sec-head span { color: var(--muted); font-size: 0.88rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card.done { border-color: rgba(16, 185, 129, 0.55); }
+    .tag { font-size: 0.76rem; color: #a5b4fc; font-weight: 700; }
+
+    .roadmap-list { display: grid; gap: 10px; }
+    .road-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .road-item strong { display: block; font-size: 1rem; }
+    .road-item p { color: var(--muted); font-size: 0.88rem; }
+
+    .puzzle-pool, .puzzle-slots { display: flex; flex-wrap: wrap; gap: 8px; min-height: 48px; margin-top: 8px; }
+    .chip {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .chip.selected { border-color: var(--accent-2); color: #6ee7b7; }
+
+    .badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .badge {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      filter: grayscale(1);
+      opacity: 0.5;
+    }
+    .badge.unlocked { filter: none; opacity: 1; border-color: rgba(245, 158, 11, 0.65); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 18px; max-width: 520px; width: 100%; padding: 22px;
+    }
+    .choices { display: grid; gap: 8px; margin: 14px 0; }
+    .choice-btn {
+      text-align: left; padding: 12px; border-radius: 12px;
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border); cursor: pointer;
+    }
+    .feedback { margin-top: 10px; font-size: 0.9rem; color: #fde68a; min-height: 24px; }
+
+    footer {
+      max-width: 1040px; margin: 36px auto 0; padding: 18px 20px;
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 16px;
+      color: var(--muted); font-size: 0.9rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">CON-LAB</div>
+      <div class="status-box">
+        <div class="level-pill" id="levelText">Lv.1 새싹 아이디에이터</div>
+        <div class="xp-wrap">
+          <div class="xp-label"><span id="xpText">0 / 100 XP</span><button class="btn-ghost" style="padding:2px 8px;border-radius:6px;font-size:0.72rem;" onclick="resetProgress()">초기화</button></div>
+          <div class="bar"><div id="xpBar" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="creator-badge">한림대학교 디지털인문예술전공 24학번 김소연</div>
+      <h1>초보 콘텐츠 기획자를 위한 게이미피케이션 실험실</h1>
+      <p>퀘스트, OX 스피드 퀴즈, 기획 순서 퍼즐, 커리어 로드맵을 클리어하며 콘텐츠 기획의 감각을 쌓아보세요.</p>
+      <button class="btn btn-primary" onclick="document.getElementById('quests').scrollIntoView({behavior:'smooth'})">퀘스트 시작하기</button>
+    </section>
+
+    <section id="quests">
+      <div class="sec-head"><h2>1. 실전 기획 퀘스트 (5단계)</h2><span>각 미션 +30 XP</span></div>
+      <div class="grid-3" id="questGrid"></div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>2. 기획 핵심 용어 OX 퀴즈</h2><span id="oxCombo">연속 정답: 0</span></div>
+      <div class="card">
+        <div class="tag" id="oxNum">문제 1 / 4</div>
+        <h3 id="oxQuestion"></h3>
+        <div style="display:flex;gap:10px;margin-top:6px;">
+          <button class="btn btn-primary" onclick="answerOX(true)">O (맞다)</button>
+          <button class="btn btn-ghost" onclick="answerOX(false)">X (아니다)</button>
+        </div>
+        <div class="feedback" id="oxFeedback"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>3. 기획 프로세스 순서 맞추기</h2><span>카드를 순서대로 눌러 완성</span></div>
+      <div class="card">
+        <div class="tag">원하는 순서대로 클릭하세요</div>
+        <div class="puzzle-pool" id="puzzlePool"></div>
+        <div class="tag" style="margin-top:10px;">선택한 순서</div>
+        <div class="puzzle-slots" id="puzzleSlots"></div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button class="btn btn-done" onclick="checkPuzzle()">순서 확인 (+40 XP)</button>
+          <button class="btn btn-ghost" onclick="resetPuzzle()">다시 고르기</button>
+        </div>
+        <div class="feedback" id="puzzleFeedback"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>4. 오늘의 기획 챌린지</h2><span>랜덤 주제 뽑기</span></div>
+      <div class="card">
+        <p id="dailyTopic">버튼을 눌러 오늘의 짧은 기획 주제를 뽑아보세요.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="pickDaily()">주제 뽑기</button>
+          <button class="btn btn-done" onclick="completeDaily()">완료 인증 (+25 XP)</button>
+        </div>
+        <div class="feedback" id="dailyFeedback"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>5. 콘텐츠 기획자가 되는 길 (5단계 로드맵)</h2><span>체크 시 +20 XP</span></div>
+      <div class="roadmap-list" id="roadmapList"></div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>6. 배지 도감</h2><span id="badgeCount">0 / 6 획득</span></div>
+      <div class="badges" id="badgeGrid"></div>
+    </section>
+
+    <footer>
+      <div><strong>한림대학교 디지털인문예술전공 24학번 김소연</strong> · 기업 인턴 경험 보유</div>
+      <div>콘텐츠 기획자 지망생용 게이미피케이션 교육 웹앱 (Vercel 배포용)</div>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <div class="tag" id="mTag"></div>
+      <h3 id="mTitle" style="margin:6px 0;"></h3>
+      <p id="mDesc" style="color:var(--muted);font-size:0.92rem;"></p>
+      <div class="choices" id="mChoices"></div>
+      <div class="feedback" id="mFeedback"></div>
+      <div style="text-align:right;margin-top:12px;">
+        <button class="btn btn-ghost" onclick="closeModal()">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const KEY = "conlab_save_v1";
+    const quests = [
+      { id: "q1", stage: "Stage 1", title: "타깃 & 인사이트", desc: "캠퍼스 근처 신상 카페 홍보 릴스를 만든다면 가장 먼저 할 일은?", choices: ["예쁜 필터부터 고른다", "20대 통학러가 방문하는 이유·불편을 파악한다", "무조건 할인 쿠폰만 뿌린다"], ans: 1, tip: "타깃의 맥락이 잡혀야 메시지와 포맷이 살아납니다." },
+      { id: "q2", stage: "Stage 2", title: "포맷 & 채널 매칭", desc: "복잡한 정책 안내를 저장·공유하게 만들려면 어떤 포맷이 유리할까?", choices: ["핵심 요약 카드뉴스", "15초 무자막 배경음악 영상", "텍스트 없는 포스터"], ans: 0, tip: "정보 전달형 콘텐츠는 스크롤·저장하기 쉬운 카드뉴스가 강점입니다." },
+      { id: "q3", stage: "Stage 3", title: "후킹 카피라이팅", desc: "첫 2초 시선을 끄는 제목으로 더 알맞은 것은?", choices: ["공지사항 안내입니다", "대학생이 놓치기 쉬운 장학금 3가지", "오늘의 기록"], ans: 1, tip: "누구에게 어떤 이득이 있는지 구체적으로 드러내야 합니다." },
+      { id: "q4", stage: "Stage 4", title: "예산 & 일정 조율", desc: "예산이 빠듯할 때 우선순위를 정하는 올바른 기준은?", choices: ["가장 비싼 외주부터 계약한다", "핵심 경험(후킹·동선)에 집중하고 부가 요소는 줄인다", "일정을 미루며 완벽만 기다린다"], ans: 1, tip: "제약 조건에서는 핵심 가치 외 요소를 덜어내는 결단이 중요합니다." },
+      { id: "q5", stage: "Stage 5", title: "KPI 성과 회고", desc: "조회수는 높지만 참여·클릭이 낮을 때 개선 포인트는?", choices: ["썸네일과 본문 CTA의 연결성 점검", "계정 삭제", "업로드 횟수만 10배 늘리기"], ans: 0, tip: "유입 지표와 행동 지표를 함께 보고 다음 가설을 세웁니다." }
+    ];
+    const oxList = [
+      { q: "페르소나는 실제 고객 데이터를 바탕으로 만든 대표 타깃 프로필이다.", a: true, tip: "맞습니다. 막연한 '전 연령'보다 구체적인 페르소나가 필요합니다." },
+      { q: "CTA(Call To Action)는 콘텐츠를 본 사람에게 원하는 다음 행동을 유도하는 장치다.", a: true, tip: "맞습니다. 저장, 댓글, 링크 클릭 등이 대표적입니다." },
+      { q: "기획서는 화려한 디자인만 있으면 내용 검증은 생략해도 된다.", a: false, tip: "아닙니다. 목적·타깃·근거가 먼저 설득되어야 합니다." },
+      { q: "콘텐츠 발행 후 반응 분석은 다음 기획의 출발점이 된다.", a: true, tip: "맞습니다. 회고가 쌓여야 기획력이 복리로 자랍니다." }
+    ];
+    const puzzleSteps = ["목표·타깃 정의", "리서치·인사이트", "콘셉트·포맷 설계", "제작·배포", "성과 회고"];
+    const dailyTopics = [
+      "비 오는 날 춘천 산책로 근처 분식집 숏폼 훅 3개 쓰기",
+      "시험기간 대학생 대상 스터디카페 이벤트 한 줄 기획안 작성하기",
+      "중고거래 앱 설명글을 스토리텔링 방식으로 고쳐보기"
+    ];
+    const roadmap = [
+      { id: "r1", step: "STEP 1", title: "관찰과 레퍼런스 수집", desc: "잘 만든 콘텐츠를 볼 때 '왜 멈췄는지' 메모하는 습관 들이기" },
+      { id: "r2", step: "STEP 2", title: "작은 기획물 완결 경험", desc: "카드뉴스·릴스·소규모 행사 기획안을 끝까지 문서화하기" },
+      { id: "r3", step: "STEP 3", title: "협업과 피드백 수용", desc: "디자인·개발·운영 파트와 소통하며 현실성 검증하기" },
+      { id: "r4", step: "STEP 4", title: "데이터 기반 개선", desc: "조회·반응·전환 지표를 읽고 다음 기획 가설 세우기" },
+      { id: "r5", step: "STEP 5", title: "문제 해결형 포트폴리오 구축", desc: "결과물 나열 대신 '상황 → 가설 → 실행 → 배운 점'으로 정리하기" }
+    ];
+    const badges = [
+      { id: "b1", name: "첫 퀘스트 클리어" },
+      { id: "b2", name: "기획 마스터(5/5)" },
+      { id: "b3", name: "OX 콤보러" },
+      { id: "b4", name: "프로세스 설계자" },
+      { id: "b5", name: "데일리 실행가" },
+      { id: "b6", name: "로드맵 완주자" }
+    ];
+
+    let state = loadState();
+    let oxIdx = 0, oxCombo = 0;
+    let pool = [], picked = [];
+
+    function loadState() {
+      try {
+        return Object.assign({ xp: 0, doneQuests: [], doneRoad: [], dailyDone: false, badges: [] }, JSON.parse(localStorage.getItem(KEY) || "{}"));
+      } catch { return { xp: 0, doneQuests: [], doneRoad: [], dailyDone: false, badges: [] }; }
+    }
+    function save() { localStorage.setItem(KEY, JSON.stringify(state)); renderHeader(); renderBadges(); }
+    function addXP(n) { state.xp += n; save(); }
+    function unlockBadge(id) { if (!state.badges.includes(id)) { state.badges.push(id); save(); } }
+
+    function renderHeader() {
+      const lv = Math.min(5, Math.floor(state.xp / 100) + 1);
+      const titles = ["새싹 아이디에이터", "카피 루키", "캠페인 플래너", "콘텐츠 디렉터", "마스터 플래너"];
+      const curXP = state.xp % 100;
+      document.getElementById("levelText").textContent = `Lv.${lv} ${titles[lv - 1]}`; document.getElementById("xpText").textContent = `${state.xp} XP (다음 레벨 ${curXP}/100)`; document.getElementById("xpBar").style.width = `${curXP}%`;
+    }
+
+    function renderQuests() {
+      const el = document.getElementById("questGrid");
+      el.innerHTML = quests.map(q => {
+        const done = state.doneQuests.includes(q.id);
+        return `<div class="card ${done ? "done" : ""}">
+          <div class="tag">${q.stage}${done ? "· 완료" : ""}</div>
+          <h3>${q.title}</h3>
+          <p style="color:var(--muted);font-size:0.9rem;">${q.desc}</p>
+          <button class="btn ${done ? "btn-done" : "btn-primary"}" onclick="openQuest('${q.id}')">${done ? "다시 도전" : "미션 열기"}</button>
+        </div>`;
+      }).join("");
+    }
+
+    function openQuest(id) {
+      const q = quests.find(x => x.id === id);
+      document.getElementById("mTag").textContent = q.stage;
+      document.getElementById("mTitle").textContent = q.title;
+      document.getElementById("mDesc").textContent = q.desc;
+      document.getElementById("mFeedback").textContent = "";
+      const cEl = document.getElementById("mChoices");
+      cEl.innerHTML = q.choices.map((c, i) => `<button class="choice-btn" onclick="pickChoice('${q.id}',${i})
